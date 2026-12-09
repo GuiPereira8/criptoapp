@@ -1,16 +1,63 @@
+import { useState, type SubmitEvent, useEffect } from "react";
 import styles from "./home.module.css";
 import { BsSearch } from "react-icons/bs";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 export function Home() {
+  const [input, setInput] = useState<string>("");
+  const [coins, setCoins] = useState([]);
+  const navigate = useNavigate();
+
+  //const apiKey = import.meta.env.VITE_COINCAP_API_KEY;
+
+  useEffect(() => {
+    async function getData() {
+      try {
+        const response = await fetch(
+          `https://rest.coincap.io/v3/assets?limit=10&offset=0`,
+          {
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_COINCAP_API_KEY}`,
+            },
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error(`Erro HTTP: ${response.status}`);
+        }
+
+        const dados = await response.json();
+        console.log(dados);
+      } catch (erro) {
+        console.log(erro);
+      }
+    }
+    getData();
+  }, []);
+
+  function handleSubmit(e: SubmitEvent) {
+    e.preventDefault();
+
+    if (input === "") return;
+
+    navigate(`/detail/${input}`);
+    console.log(input);
+  }
+
+  function handleGetMore() {
+    window.alert("Olá Mundo!");
+  }
+
   return (
     <main className={styles.container}>
-      <form className={styles.form}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <input
           type="search"
           name="inPesquisa"
           id="inPesquisa"
           placeholder="Digite o nome da moeda..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
         />
         <button type="submit">
           <BsSearch size={30} color="#fff" />
@@ -57,8 +104,11 @@ export function Home() {
             </td>
           </tr>
         </tbody>
-        <tfoot></tfoot>
       </table>
+
+      <button className={styles.buttonMore} onClick={handleGetMore}>
+        Ver mais
+      </button>
     </main>
   );
 }

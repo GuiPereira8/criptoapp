@@ -77,8 +77,29 @@ table td {
   border-radius: 8px;
 }
 
+.logo {
+  width: 20px;
+  height: 20px;
+  transition: all 0.5s;
+}
+
+.logo:hover {
+  transform: scale(1.2);
+  z-index: 99;
+}
+
+.name {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 /* Tabela responsiva para celular */
 @media screen and (max-width: 600px) {
+  .name img {
+    margin-left: 16px;
+  }
+
   table {
     border: 0;
   }

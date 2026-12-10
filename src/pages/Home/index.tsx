@@ -3,9 +3,28 @@ import styles from "./home.module.css";
 import { BsSearch } from "react-icons/bs";
 import { Link, useNavigate } from "react-router";
 
+interface CoinProps {
+  id: string;
+  rank: string;
+  symbol: string;
+  name: string;
+  supply: string;
+  maxSupply: string;
+  marketCapUsd: string;
+  volumeUsd24Hr: string;
+  priceUsd: string;
+  changePercent24Hr: string;
+  vwap24Hr: string;
+  explorer: string;
+}
+
+interface DataProps {
+  data: CoinProps[];
+}
+
 export function Home() {
   const [input, setInput] = useState<string>("");
-  const [coins, setCoins] = useState([]);
+  const [coins, setCoins] = useState<CoinProps[]>([]);
   const navigate = useNavigate();
 
   //const apiKey = import.meta.env.VITE_COINCAP_API_KEY;
@@ -26,8 +45,24 @@ export function Home() {
           throw new Error(`Erro HTTP: ${response.status}`);
         }
 
-        const dados = await response.json();
-        console.log(dados);
+        const dados: DataProps = await response.json();
+        const coinsData = dados.data;
+
+        const price = Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+        });
+
+        const formatedResult = coinsData.map((item) => {
+          const formated = {
+            ...item,
+            formatedPrice: price.format(Number(item.priceUsd)),
+          };
+
+          return formated;
+        });
+
+        console.log(formatedResult);
       } catch (erro) {
         console.log(erro);
       }

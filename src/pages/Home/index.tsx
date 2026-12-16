@@ -28,6 +28,7 @@ interface DataProps {
 export function Home() {
   const [input, setInput] = useState<string>("");
   const [coins, setCoins] = useState<CoinProps[]>([]);
+  const [offset, setOffset] = useState<number>(0);
   const navigate = useNavigate();
 
   //const apiKey = import.meta.env.VITE_COINCAP_API_KEY;
@@ -36,7 +37,7 @@ export function Home() {
     async function getData() {
       try {
         const response = await fetch(
-          `https://rest.coincap.io/v3/assets?limit=10&offset=0`,
+          `https://rest.coincap.io/v3/assets?limit=10&offset=${offset}`,
           {
             headers: {
               Authorization: `Bearer ${import.meta.env.VITE_COINCAP_API_KEY}`,
@@ -72,13 +73,14 @@ export function Home() {
           return formated;
         });
 
-        setCoins(formatedResult);
+        const listCoins = [...coins, ...formatedResult];
+        setCoins(listCoins);
       } catch (erro) {
         console.log(erro);
       }
     }
     getData();
-  }, []);
+  }, [offset]);
 
   function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
@@ -90,7 +92,12 @@ export function Home() {
   }
 
   function handleGetMore() {
-    window.alert("Olá Mundo!");
+    if (offset === 0) {
+      setOffset(10);
+      return;
+    }
+
+    setOffset(offset + 10);
   }
 
   return (

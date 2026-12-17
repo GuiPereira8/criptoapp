@@ -3,7 +3,7 @@ import styles from "./home.module.css";
 import { BsSearch } from "react-icons/bs";
 import { Link, useNavigate } from "react-router";
 
-interface CoinProps {
+export interface CoinProps {
   id: string;
   rank: string;
   symbol: string;
@@ -166,7 +166,7 @@ export function Home() {
                   }
                   data-label="Mudança 24h"
                 >
-                  <span>{Number(item.changePercent24Hr).toFixed(3)}%</span>
+                  <span>{Number(item.changePercent24Hr).toFixed(2)}%</span>
                 </td>
               </tr>
             ))}
